@@ -1,0 +1,22 @@
+{
+  "gradient_check": {
+    "coordinates": 123,
+    "max_absolute_error": 4.37980762768575e-10,
+    "mean_absolute_error": 1.0661099894294844e-10
+  },
+  "initial_forward_max_difference": 0.0,
+  "tolerance": 1e-10,
+  "epochs": 60,
+  "train_rows": 16512,
+  "test_rows": 4128,
+  "test_rmse": 0.5921928765657495,
+  "training_seconds": 1.5378981996327639,
+  "forward_batch_256": {
+    "numpy_ms": 0.06518933301170667,
+    "torch_ms": 0.09097900086392958
+  },
+  "device": "Windows-11-10.0.26300-SP0",
+  "cuda_available": false,
+  "torch_version": "2.13.0+cpu",
+  "numpy_version": "2.3.5"
+}

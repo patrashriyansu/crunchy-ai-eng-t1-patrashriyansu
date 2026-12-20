@@ -1,0 +1,5 @@
+Execution environment: Windows 11, Python 3.14.0
+NumPy 2.3.5, PyTorch 2.13.0+cpu
+CUDA available: False
+The recorded run used CPU. For GPU verification, run the included environment
+cell in a Colab GPU runtime. The local run did not confirm GPU access.

@@ -1,1 +1,13 @@
-# crunchy-ai-eng-t1-patrashriyansu
+# T1 · NumPy neural network
+
+Variant digit: 6 · Dataset: California housing · Task: regression.
+
+The NumPy model uses two ReLU hidden layers and a linear output. The framework comparison copies the initial parameters into an identical double-precision PyTorch model. Training uses standardized features and targets fitted on the training partition only.
+
+## Run
+
+Create a Python virtual environment, install `requirements.txt`, then run `python run.py`. The first run downloads the public scikit-learn California housing dataset. Results appear in `results/`. See `MATH.md` for the derivation and `results/environment.txt` for the environment check.
+
+The timing comparison measures CPU forward passes for a batch of 256 with one thread. NumPy dispatches matrix multiplication to BLAS, while PyTorch adds tensor and operator dispatch overhead. Results depend on hardware and library builds. CUDA availability is recorded by the run. A GPU is unnecessary for the hand-derived NumPy implementation.
+
+Dataset source: https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_california_housing.html
