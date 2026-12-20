@@ -53,6 +53,10 @@ def main():
     elapsed = time.perf_counter() - start
     pred = sy.inverse_transform(net.forward(xte)[0])
     actual = sy.inverse_transform(yte)
+    np.savez_compressed(ROOT/"demo_model.npz", x_mean=sx.mean_, x_scale=sx.scale_,
+                        y_mean=sy.mean_, y_scale=sy.scale_,
+                        **{f"w{i}":w for i,w in enumerate(net.weights)},
+                        **{f"b{i}":b for i,b in enumerate(net.biases)})
     def bench(fn):
         for _ in range(5):
             fn()

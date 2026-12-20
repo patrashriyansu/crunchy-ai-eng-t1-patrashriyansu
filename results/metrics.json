@@ -10,10 +10,10 @@
   "train_rows": 16512,
   "test_rows": 4128,
   "test_rmse": 0.5921928765657495,
-  "training_seconds": 1.5378981996327639,
+  "training_seconds": 1.0020298999734223,
   "forward_batch_256": {
-    "numpy_ms": 0.06518933301170667,
-    "torch_ms": 0.09097900086392958
+    "numpy_ms": 0.029992667647699516,
+    "torch_ms": 0.04481966762493054
   },
   "device": "Windows-11-10.0.26300-SP0",
   "cuda_available": false,

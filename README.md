@@ -11,3 +11,9 @@ Create a Python virtual environment, install `requirements.txt`, then run `pytho
 The timing comparison measures CPU forward passes for a batch of 256 with one thread. NumPy dispatches matrix multiplication to BLAS, while PyTorch adds tensor and operator dispatch overhead. Results depend on hardware and library builds. CUDA availability is recorded by the run. A GPU is unnecessary for the hand-derived NumPy implementation.
 
 Dataset source: https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_california_housing.html
+
+## Public demo
+
+The public demo runs the saved trained model using NumPy. Training and evaluation scripts remain available locally.
+
+Install `requirements-web.txt` and run `python web_demo.py`. Open port 8000 or the port set by `PORT`.
