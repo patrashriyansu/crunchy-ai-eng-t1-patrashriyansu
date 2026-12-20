@@ -23,3 +23,5 @@ For GPU comparison, open colab.ipynb in Colab, select a GPU runtime and run all 
 ## Deployment
 
 [Open the public demo](https://crunchy-ai-eng-t1-patrashriyansu.onrender.com)
+
+The completed Colab Tesla T4 comparison is recorded in [GPU_RUN.md](GPU_RUN.md) and [results/gpu_evidence.json](results/gpu_evidence.json).

@@ -1,0 +1,28 @@
+{
+  "gpu": "Tesla T4",
+  "cuda": "13.0",
+  "torch": "2.14.1+cu130",
+  "metrics": {
+    "gradient_check": {
+      "coordinates": 123,
+      "max_absolute_error": 4.37980762768575e-10,
+      "mean_absolute_error": 1.0661099894294844e-10
+    },
+    "initial_forward_max_difference": 8.881784197001252e-16,
+    "tolerance": 1e-10,
+    "epochs": 60,
+    "train_rows": 16512,
+    "test_rows": 4128,
+    "test_rmse": 0.5921928765657495,
+    "training_seconds": 2.190825786000005,
+    "forward_batch_256": {
+      "numpy_ms": 0.11710189000003386,
+      "torch_ms": 0.24943064000012782
+    },
+    "device": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch_device": "cuda",
+    "cuda_available": true,
+    "torch_version": "2.14.1+cu130",
+    "numpy_version": "2.4.6"
+  }
+}
