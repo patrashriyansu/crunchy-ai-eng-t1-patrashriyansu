@@ -22,7 +22,11 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--epochs", type=int, default=60)
     p.add_argument("--data-home", default=str(ROOT / "data"))
+    p.add_argument("--torch-device", choices=["auto","cpu","cuda"], default="auto")
     args = p.parse_args()
+    device = ("cuda" if torch.cuda.is_available() else "cpu") if args.torch_device=="auto" else args.torch_device
+    if device=="cuda" and not torch.cuda.is_available():
+        raise RuntimeError("CUDA was requested but is unavailable")
     out = ROOT / "results"
     out.mkdir(exist_ok=True)
     torch.set_num_threads(1)
@@ -38,9 +42,10 @@ def main():
         for layer, w, b in zip([m for m in model if isinstance(m, nn.Linear)], net.weights, net.biases):
             layer.weight.copy_(torch.from_numpy(w.T.copy()))
             layer.bias.copy_(torch.from_numpy(b.ravel()))
-    xt, yt = torch.from_numpy(xte), torch.from_numpy(yte)
+    model = model.to(device)
+    xt, yt = torch.from_numpy(xte).to(device), torch.from_numpy(yte).to(device)
     with torch.no_grad():
-        diff = float(np.max(np.abs(net.forward(xte)[0] - model(xt).numpy())))
+        diff = float(np.max(np.abs(net.forward(xte)[0] - model(xt).cpu().numpy())))
     rng = np.random.default_rng(42)
     losses = []
     start = time.perf_counter()
@@ -60,9 +65,11 @@ def main():
     def bench(fn):
         for _ in range(5):
             fn()
+        if device=="cuda": torch.cuda.synchronize()
         t = time.perf_counter()
         for _ in range(300):
             fn()
+        if device=="cuda": torch.cuda.synchronize()
         return (time.perf_counter() - t) * 1000 / 300
     def torch_forward():
         with torch.no_grad():
@@ -72,7 +79,7 @@ def main():
               "tolerance": 1e-10, "epochs": args.epochs, "train_rows": len(xtr),
               "test_rows": len(xte), "test_rmse": float(np.sqrt(np.mean((pred-actual)**2))),
               "training_seconds": elapsed, "forward_batch_256": timing,
-              "device": platform.platform(), "cuda_available": torch.cuda.is_available(),
+              "device": platform.platform(), "torch_device":device, "cuda_available": torch.cuda.is_available(),
               "torch_version": torch.__version__, "numpy_version": np.__version__}
     (out / "metrics.json").write_text(json.dumps(report, indent=2))
     plt.plot(range(1, len(losses)+1), losses)

@@ -17,3 +17,9 @@ Dataset source: https://scikit-learn.org/stable/modules/generated/sklearn.datase
 The public demo runs the saved trained model using NumPy. Training and evaluation scripts remain available locally.
 
 Install `requirements-web.txt` and run `python web_demo.py`. Open port 8000 or the port set by `PORT`.
+
+For GPU comparison, open colab.ipynb in Colab, select a GPU runtime and run all cells. NumPy training remains on CPU. The PyTorch comparison selects CUDA when available or accepts `--torch-device cuda`.
+
+## Deployment
+
+[Open the public demo](https://crunchy-ai-eng-t1-patrashriyansu.onrender.com)
